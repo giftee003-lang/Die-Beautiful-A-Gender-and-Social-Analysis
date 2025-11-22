@@ -1,0 +1,212 @@
+*/
+
+import React from "react";
+
+const GROUP_NAME = "Group 1 — Die Beautiful";
+const YT_LINK = "https://www.youtube.com/watch?v=tNAzuVSMOw4"; // film link from assignment
+
+const film = {
+  title: "Die Beautiful",
+  year: 2016,
+  director: "Jun Robles Lana",
+  synopsis:
+    "A comic-drama about Trisha, a transgender woman, and the secrets and relationships that come to light around her death and wake.",
+  genre: "Drama / Comedy",
+  watchLink: YT_LINK,
+};
+
+const members = [
+  { name: "Member A", role: "Leader / Writer", contribution: "Lead coordination, wrote review A" },
+  { name: "Member B", role: "Editor / Designer", contribution: "Site layout, edited reviews" },
+  { name: "Member C", role: "Researcher", contribution: "Context & references" },
+  // add more members
+];
+
+const reviews = [
+  {
+    author: "Member A",
+    text:
+      "(500+ words placeholder) A critical review focusing on gender representation, narrative structure, and key scenes. Replace with each member's 500-word submission.",
+  },
+  {
+    author: "Member B",
+    text:
+      "Another member's critique: highlights of film scenes, dialogues, and alignment with course theories on gender performativity.",
+  },
+];
+
+const references = [
+  { author: "Author One", title: "Article about transgender representation", year: 2018, href: "https://example.com" },
+  { author: "Author Two", title: "Film review: Die Beautiful", year: 2016, href: "https://example.com" },
+];
+
+export default function App() {
+  const [page, setPage] = React.useState("home");
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="bg-white shadow">
+        <div className="max-w-6xl mx-auto px-4 py-6 flex items-center justify-between">
+          <h1 className="text-2xl font-extrabold">{GROUP_NAME}</h1>
+          <nav className="space-x-3">
+            <button onClick={() => setPage("home")} className="hover:underline">
+              Home
+            </button>
+            <button onClick={() => setPage("about")} className="hover:underline">
+              About Film
+            </button>
+            <button onClick={() => setPage("reviews")} className="hover:underline">
+              Movie Reviews
+            </button>
+            <button onClick={() => setPage("members")} className="hover:underline">
+              Members
+            </button>
+            <button onClick={() => setPage("refs")} className="hover:underline">
+              References
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto p-6">
+        {page === "home" && <HomePage />}
+        {page === "about" && <AboutPage film={film} />}
+        {page === "reviews" && <ReviewsPage reviews={reviews} />}
+        {page === "members" && <MembersPage members={members} />}
+        {page === "refs" && <RefsPage refs={references} />}
+      </main>
+
+      <footer className="bg-white border-t mt-12">
+        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-sm">{GROUP_NAME} — GE11-SSP | Political-Legal Perspective in Gender & Sexuality</p>
+          <p className="text-sm mt-2 md:mt-0">Deadline: November 30, 2025 — Make sure site is public</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <section>
+      <div className="rounded-lg bg-white p-6 shadow">
+        <h2 className="text-xl font-bold mb-2">Welcome</h2>
+        <p className="mb-4">This website is our group's compilation of critical movie reviews and gender analysis of the film <strong>Die Beautiful</strong> (2016).</p>
+        <div className="grid md:grid-cols-2 gap-4">
+          <img src="https://i.imgur.com/4YQxwWw.jpg" alt="Die Beautiful poster" className="w-full rounded" />
+          <div>
+            <h3 className="font-semibold">Quick links</h3>
+            <ul className="list-disc list-inside mt-2">
+              <li>About the film (details & synopsis)</li>
+              <li>Movie reviews (each member's critique)</li>
+              <li>Members & roles</li>
+              <li>References (APA format)</li>
+            </ul>
+            <a href={YT_LINK} target="_blank" rel="noreferrer" className="inline-block mt-4 underline">
+              Watch on YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutPage({ film }) {
+  return (
+    <section>
+      <div className="rounded-lg bg-white p-6 shadow">
+        <h2 className="text-xl font-bold mb-4">About the Film</h2>
+        <div className="space-y-2">
+          <p><strong>Title:</strong> {film.title} ({film.year})</p>
+          <p><strong>Director:</strong> {film.director}</p>
+          <p><strong>Genre:</strong> {film.genre}</p>
+          <p className="mt-3"><strong>Synopsis:</strong> {film.synopsis}</p>
+          <div className="mt-4">
+            <iframe
+              title="Die Beautiful trailer"
+              width="100%"
+              height="360"
+              src={convertYouTubeToEmbed(film.watchLink)}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="rounded"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ReviewsPage({ reviews }) {
+  return (
+    <section>
+      <div className="rounded-lg bg-white p-6 shadow">
+        <h2 className="text-xl font-bold mb-4">Movie Reviews (Compilation)</h2>
+        <p className="mb-4">Each group member must submit an individual review (minimum 500 words). Below are the compiled reviews — replace these placeholders with your group's submissions.</p>
+        <div className="space-y-4">
+          {reviews.map((r, idx) => (
+            <article key={idx} className="border p-4 rounded">
+              <h3 className="font-semibold">{r.author}</h3>
+              <p className="mt-2 whitespace-pre-line">{r.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MembersPage({ members }) {
+  return (
+    <section>
+      <div className="rounded-lg bg-white p-6 shadow">
+        <h2 className="text-xl font-bold mb-4">About Us / Members</h2>
+        <p className="mb-4">List of members, their roles, course section, and a short statement about their contributions.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {members.map((m, i) => (
+            <div key={i} className="border rounded p-4 bg-gray-50">
+              <div className="h-28 bg-white rounded flex items-center justify-center mb-3">Photo</div>
+              <h4 className="font-semibold">{m.name}</h4>
+              <p className="text-sm text-gray-600">{m.role}</p>
+              <p className="mt-2 text-sm">{m.contribution}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RefsPage({ refs }) {
+  return (
+    <section>
+      <div className="rounded-lg bg-white p-6 shadow">
+        <h2 className="text-xl font-bold mb-4">References (APA)</h2>
+        <ol className="list-decimal list-inside space-y-2">
+          {refs.map((r, i) => (
+            <li key={i}>
+              {r.author} ({r.year}). <em>{r.title}</em>. Retrieved from <a href={r.href} className="underline" target="_blank" rel="noreferrer">{r.href}</a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* Helpers */
+function convertYouTubeToEmbed(url) {
+  try {
+    const u = new URL(url);
+    const id = u.searchParams.get("v");
+    if (id) return `https://www.youtube.com/embed/${id}`;
+    // fallback if url is already an embed or short link
+    return url.replace("watch?v=", "embed/");
+  } catch (e) {
+    return url;
+  }
+}
+
+/*
